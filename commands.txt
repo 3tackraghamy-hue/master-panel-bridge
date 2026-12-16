@@ -1,4 +1,24 @@
-ID: MP-GITHUB-0201
+ID: MP-GITHUB-0202
 ACTION: EXEC
 
-<<<DUMP bayaneman/quran/style.css>>>
+<<<REPLACE bayaneman/quran/index.php>>>
+<<<FIND>>>
+<link rel="stylesheet" href="style.css?v=49">
+<<<END FIND>>>
+<<<WITH>>>
+<link rel="stylesheet" href="style.css?v=49">
+<style>
+@media (max-width: 768px) {
+    html body .quran-wrap {
+        box-sizing: border-box !important;
+        width: calc(100% - 12px) !important;
+        max-width: calc(100% - 12px) !important;
+        margin-inline: auto !important;
+    }
+    html body.quran-has-translation .quran-wrap {
+        margin-inline: 0 !important;
+    }
+}
+</style>
+<<<END WITH>>>
+<<<END>>>
