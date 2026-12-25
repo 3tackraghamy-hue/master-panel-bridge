@@ -1,3 +1,14 @@
-ID: MP-GITHUB-0229
-ACTION: READ
-PATH: bayan-test3/qvideo.php
+ID: MP-GITHUB-0230
+ACTION: EXEC
+
+<<<TITLE Remove final madd signs in pause display>>>
+<<<REPLACE bayan-test3/qvideo.php>>>
+<<<FIND>>>
+   // Remove the pronoun's linking vowel and small silah letters at a pause.
+<<<END FIND>>>
+<<<WITH>>>
+   // Remove explicit madd signs in the final word, preserving the letters of madd.
+   word=word.replace(/[\u0653\u06E4]/gu,'');
+   // Remove the pronoun's linking vowel and small silah letters at a pause.
+<<<END WITH>>>
+<<<END>>>
