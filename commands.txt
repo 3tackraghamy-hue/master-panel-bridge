@@ -1,0 +1,20 @@
+ID: MP-GITHUB-0261
+ACTION: EXEC
+
+<<<TITLE Synchronize entry module cache versions>>>
+<<<REPLACE bayan-test3/index.html>>>
+<<<FIND>>>
+        "/bayan-test3/assets/index-DaAcT_ao.js": "/bayan-test3/assets/index-DaAcT_ao.js?v=1499",
+<<<END FIND>>>
+<<<WITH>>>
+        "/bayan-test3/assets/index-DaAcT_ao.js": "/bayan-test3/assets/index-DaAcT_ao.js?v=2032",
+<<<END WITH>>>
+<<<END>>>
+<<<REPLACE bayan-test3/index.html>>>
+<<<FIND>>>
+    <script type="module" crossorigin src="/bayan-test3/assets/index-DaAcT_ao.js?v=1499"></script>
+<<<END FIND>>>
+<<<WITH>>>
+    <script type="module" crossorigin src="/bayan-test3/assets/index-DaAcT_ao.js?v=2032"></script>
+<<<END WITH>>>
+<<<END>>>
