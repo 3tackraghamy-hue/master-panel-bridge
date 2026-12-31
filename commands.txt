@@ -1,20 +1,43 @@
-ID: MP-GITHUB-0261
+ID: MP-GITHUB-0262
 ACTION: EXEC
 
-<<<TITLE Synchronize entry module cache versions>>>
-<<<REPLACE bayan-test3/index.html>>>
+<<<TITLE Add bounded module-load recovery and page error codes>>>
+<<<REPLACE bayan-test3/assets/index-DaAcT_ao.js>>>
 <<<FIND>>>
-        "/bayan-test3/assets/index-DaAcT_ao.js": "/bayan-test3/assets/index-DaAcT_ao.js?v=1499",
+bn=class extends D.Component{state={failed:!1};static getDerivedStateFromError(){return{failed:!0}}componentDidUpdate(e){this.state.failed&&e.pathname!==this.props.pathname&&this.setState({failed:!1})}render(){return this.state.failed?(0,O.jsx)(_,{title:`این صفحه باز نشد`,backTo:`/`,children:(0,O.jsxs)(`div`,{className:`notice error`,role:`alert`,children:[(0,O.jsx)(`p`,{children:`صفحه را دوباره بارگذاری کنید.`}),(0,O.jsx)(`button`,{type:`button`,onClick:()=>window.location.reload(),children:`تلاش دوباره`})]})}):(0,O.jsx)(D.Suspense,{fallback:(0,O.jsx)(p,{}),children:this.props.children})}}
 <<<END FIND>>>
 <<<WITH>>>
-        "/bayan-test3/assets/index-DaAcT_ao.js": "/bayan-test3/assets/index-DaAcT_ao.js?v=2032",
+bn=class extends D.Component{
+state={failed:false,error:null};
+static getDerivedStateFromError(error){return {failed:true,error}}
+componentDidCatch(error){
+ const key="bayan-page-recovery-v2033:"+this.props.pathname;
+ const chunk=/chunk|dynamically imported|module script|importing a module|preload/i.test(String(error?.message||""));
+ if(chunk){try{if(!sessionStorage.getItem(key)){sessionStorage.setItem(key,"1");setTimeout(()=>window.location.reload(),600)}}catch{}}
+}
+componentDidUpdate(previous){if(this.state.failed&&previous.pathname!==this.props.pathname)this.setState({failed:false,error:null})}
+render(){
+ if(!this.state.failed)return (0,O.jsx)(D.Suspense,{fallback:(0,O.jsx)(p,{}),children:this.props.children});
+ const error=this.state.error;
+ const code=/chunk|dynamically imported|module script|importing a module|preload/i.test(String(error?.message||""))?"LOAD":error?.name==="ReferenceError"?"REF":error?.name==="TypeError"?"TYPE":"RENDER";
+ return (0,O.jsx)(_,{title:"این صفحه باز نشد",backTo:"/",children:(0,O.jsxs)("div",{className:"notice error",role:"alert",children:[(0,O.jsx)("p",{children:"صفحه را دوباره بارگذاری کنید."}),(0,O.jsx)("p",{children:"کد پیگیری: "+code}),(0,O.jsx)("button",{type:"button",onClick:()=>window.location.reload(),children:"تلاش دوباره"})]})})
+}
+}
 <<<END WITH>>>
 <<<END>>>
 <<<REPLACE bayan-test3/index.html>>>
 <<<FIND>>>
-    <script type="module" crossorigin src="/bayan-test3/assets/index-DaAcT_ao.js?v=1499"></script>
+        "/bayan-test3/assets/index-DaAcT_ao.js": "/bayan-test3/assets/index-DaAcT_ao.js?v=2032",
 <<<END FIND>>>
 <<<WITH>>>
+        "/bayan-test3/assets/index-DaAcT_ao.js": "/bayan-test3/assets/index-DaAcT_ao.js?v=2033",
+<<<END WITH>>>
+<<<END>>>
+<<<REPLACE bayan-test3/index.html>>>
+<<<FIND>>>
     <script type="module" crossorigin src="/bayan-test3/assets/index-DaAcT_ao.js?v=2032"></script>
+<<<END FIND>>>
+<<<WITH>>>
+    <script type="module" crossorigin src="/bayan-test3/assets/index-DaAcT_ao.js?v=2033"></script>
 <<<END WITH>>>
 <<<END>>>
